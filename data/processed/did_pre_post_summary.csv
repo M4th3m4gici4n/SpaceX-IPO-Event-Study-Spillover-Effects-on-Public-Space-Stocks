@@ -1,0 +1,5 @@
+group,period,average_abnormal_return_percent,n
+Control tech stocks,Pre-event,-0.467,80
+Control tech stocks,Post-event,1.154,16
+Space stocks,Pre-event,-0.865,120
+Space stocks,Post-event,-5.891,24
