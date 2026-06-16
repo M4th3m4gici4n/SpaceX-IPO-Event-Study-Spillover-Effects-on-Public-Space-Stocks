@@ -1,0 +1,49 @@
+symbol,event_window,start_day,end_day,CAR,n_days,company,category,space_exposure,expected_n_days,CAR_percent,complete_window
+ASTS,"[-10,+10]",-10,10,-0.3628630110794247,12,AST SpaceMobile,Pure-play space,Satellite-to-cell broadband,21,-36.28630110794247,FALSE
+BA,"[-10,+10]",-10,10,0.004838081912192427,12,Boeing,Defense/aerospace,Large aerospace and defense contractor,21,0.4838081912192427,FALSE
+GSAT,"[-10,+10]",-10,10,-0.03253696411630166,12,Globalstar,Satellite communications,Satellite communications services,21,-3.2536964116301657,FALSE
+IRDM,"[-10,+10]",-10,10,-0.10170195735998286,12,Iridium,Satellite communications,Satellite voice and data communications,21,-10.170195735998286,FALSE
+LMT,"[-10,+10]",-10,10,-0.005466655445394866,12,Lockheed Martin,Defense/aerospace,Large defense/aerospace contractor with space systems exposure,21,-0.5466655445394866,FALSE
+LUNR,"[-10,+10]",-10,10,-0.5188608168541,12,Intuitive Machines,Pure-play space,Lunar infrastructure and space services,21,-51.886081685410005,FALSE
+NOC,"[-10,+10]",-10,10,-0.021003102507497345,12,Northrop Grumman,Defense/aerospace,Large defense/aerospace contractor with space systems exposure,21,-2.1003102507497347,FALSE
+PL,"[-10,+10]",-10,10,-0.45692826104890266,12,Planet Labs,Pure-play space,Earth observation satellites and geospatial data,21,-45.692826104890266,FALSE
+RDW,"[-10,+10]",-10,10,-0.4854043309488869,12,Redwire,Pure-play space,Space infrastructure and spacecraft components,21,-48.54043309488869,FALSE
+RKLB,"[-10,+10]",-10,10,-0.2706320127379946,12,Rocket Lab,Pure-play space,Launch services and spacecraft systems,21,-27.063201273799457,FALSE
+SPCE,"[-10,+10]",-10,10,0.043432661275042736,12,Virgin Galactic,Pure-play space,Space tourism,21,4.343266127504274,FALSE
+VSAT,"[-10,+10]",-10,10,-0.2442307133302683,12,Viasat,Satellite communications,Satellite broadband and communications,21,-24.42307133302683,FALSE
+ASTS,"[-5,+5]",-5,5,-0.1693078083169138,7,AST SpaceMobile,Pure-play space,Satellite-to-cell broadband,11,-16.93078083169138,FALSE
+BA,"[-5,+5]",-5,5,0.057095919429821645,7,Boeing,Defense/aerospace,Large aerospace and defense contractor,11,5.709591942982165,FALSE
+GSAT,"[-5,+5]",-5,5,-0.008273513151992849,7,Globalstar,Satellite communications,Satellite communications services,11,-0.8273513151992848,FALSE
+IRDM,"[-5,+5]",-5,5,-0.11988408388054517,7,Iridium,Satellite communications,Satellite voice and data communications,11,-11.988408388054516,FALSE
+LMT,"[-5,+5]",-5,5,0.025335511322751837,7,Lockheed Martin,Defense/aerospace,Large defense/aerospace contractor with space systems exposure,11,2.533551132275184,FALSE
+LUNR,"[-5,+5]",-5,5,-0.2310066163361539,7,Intuitive Machines,Pure-play space,Lunar infrastructure and space services,11,-23.100661633615392,FALSE
+NOC,"[-5,+5]",-5,5,0.0018395324994007326,7,Northrop Grumman,Defense/aerospace,Large defense/aerospace contractor with space systems exposure,11,0.18395324994007325,FALSE
+PL,"[-5,+5]",-5,5,-0.2982406536479166,7,Planet Labs,Pure-play space,Earth observation satellites and geospatial data,11,-29.824065364791657,FALSE
+RDW,"[-5,+5]",-5,5,-0.3232351733824394,7,Redwire,Pure-play space,Space infrastructure and spacecraft components,11,-32.32351733824394,FALSE
+RKLB,"[-5,+5]",-5,5,-0.07304266878092798,7,Rocket Lab,Pure-play space,Launch services and spacecraft systems,11,-7.304266878092798,FALSE
+SPCE,"[-5,+5]",-5,5,-0.17954608996000088,7,Virgin Galactic,Pure-play space,Space tourism,11,-17.954608996000086,FALSE
+VSAT,"[-5,+5]",-5,5,-0.0775567425472464,7,Viasat,Satellite communications,Satellite broadband and communications,11,-7.75567425472464,FALSE
+ASTS,"[-1,+1]",-1,1,-0.015444582245207929,3,AST SpaceMobile,Pure-play space,Satellite-to-cell broadband,3,-1.544458224520793,TRUE
+BA,"[-1,+1]",-1,1,0.053945660765245665,3,Boeing,Defense/aerospace,Large aerospace and defense contractor,3,5.394566076524566,TRUE
+GSAT,"[-1,+1]",-1,1,-0.02194523248384693,3,Globalstar,Satellite communications,Satellite communications services,3,-2.194523248384693,TRUE
+IRDM,"[-1,+1]",-1,1,-0.03539086145191138,3,Iridium,Satellite communications,Satellite voice and data communications,3,-3.539086145191138,TRUE
+LMT,"[-1,+1]",-1,1,-0.028644231622069166,3,Lockheed Martin,Defense/aerospace,Large defense/aerospace contractor with space systems exposure,3,-2.8644231622069167,TRUE
+LUNR,"[-1,+1]",-1,1,-0.04884532224790602,3,Intuitive Machines,Pure-play space,Lunar infrastructure and space services,3,-4.884532224790602,TRUE
+NOC,"[-1,+1]",-1,1,-0.03503217193679706,3,Northrop Grumman,Defense/aerospace,Large defense/aerospace contractor with space systems exposure,3,-3.503217193679706,TRUE
+PL,"[-1,+1]",-1,1,-0.03441456236913083,3,Planet Labs,Pure-play space,Earth observation satellites and geospatial data,3,-3.4414562369130834,TRUE
+RDW,"[-1,+1]",-1,1,-0.025197181639780283,3,Redwire,Pure-play space,Space infrastructure and spacecraft components,3,-2.519718163978028,TRUE
+RKLB,"[-1,+1]",-1,1,0.01163653736705298,3,Rocket Lab,Pure-play space,Launch services and spacecraft systems,3,1.1636537367052981,TRUE
+SPCE,"[-1,+1]",-1,1,-0.23061919741294246,3,Virgin Galactic,Pure-play space,Space tourism,3,-23.061919741294247,TRUE
+VSAT,"[-1,+1]",-1,1,0.046024326941503275,3,Viasat,Satellite communications,Satellite broadband and communications,3,4.602432694150328,TRUE
+ASTS,"[0,+1]",0,1,-0.11571753096416681,2,AST SpaceMobile,Pure-play space,Satellite-to-cell broadband,2,-11.571753096416682,TRUE
+BA,"[0,+1]",0,1,0.010511854804503031,2,Boeing,Defense/aerospace,Large aerospace and defense contractor,2,1.0511854804503031,TRUE
+GSAT,"[0,+1]",0,1,-0.01490983095147057,2,Globalstar,Satellite communications,Satellite communications services,2,-1.490983095147057,TRUE
+IRDM,"[0,+1]",0,1,-0.11267150086148446,2,Iridium,Satellite communications,Satellite voice and data communications,2,-11.267150086148446,TRUE
+LMT,"[0,+1]",0,1,-0.05671228928939051,2,Lockheed Martin,Defense/aerospace,Large defense/aerospace contractor with space systems exposure,2,-5.671228928939051,TRUE
+LUNR,"[0,+1]",0,1,-0.18654980433028676,2,Intuitive Machines,Pure-play space,Lunar infrastructure and space services,2,-18.654980433028676,TRUE
+NOC,"[0,+1]",0,1,-0.037181686976753246,2,Northrop Grumman,Defense/aerospace,Large defense/aerospace contractor with space systems exposure,2,-3.7181686976753245,TRUE
+PL,"[0,+1]",0,1,-0.1297223757148665,2,Planet Labs,Pure-play space,Earth observation satellites and geospatial data,2,-12.97223757148665,TRUE
+RDW,"[0,+1]",0,1,-0.15749424163064468,2,Redwire,Pure-play space,Space infrastructure and spacecraft components,2,-15.749424163064468,TRUE
+RKLB,"[0,+1]",0,1,-0.06398914054529889,2,Rocket Lab,Pure-play space,Launch services and spacecraft systems,2,-6.398914054529889,TRUE
+SPCE,"[0,+1]",0,1,-0.43018286175198905,2,Virgin Galactic,Pure-play space,Space tourism,2,-43.0182861751989,TRUE
+VSAT,"[0,+1]",0,1,-0.11925524152453493,2,Viasat,Satellite communications,Satellite broadband and communications,2,-11.925524152453493,TRUE
