@@ -1,0 +1,227 @@
+```latex
+\documentclass[12pt]{article}
+
+% ------------------------------------------------------------
+% Packages
+% ------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{setspace}
+
+\doublespacing
+
+% ------------------------------------------------------------
+% Title Information
+% ------------------------------------------------------------
+\title{Did the SpaceX IPO Reprice the Space Economy?\\
+Event-Study Evidence and Survey Experimental Evidence}
+
+\author{Timothy Anderson}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This paper studies whether the SpaceX IPO was associated with abnormal returns
+among publicly traded space-related companies. Using an event-study framework,
+I estimate abnormal returns around the IPO date and calculate cumulative
+abnormal returns across several event windows. I also propose a randomized
+survey experiment to test whether different IPO news frames affect investor
+optimism toward the broader space economy.
+\end{abstract}
+
+\section{Introduction}
+
+SpaceX's IPO was one of the most important public-market events in the
+commercial space industry. If investors viewed the IPO as a validation of the
+space economy, related public firms may have experienced positive abnormal
+returns. If investors instead shifted capital toward SpaceX and away from
+smaller firms, related stocks may have experienced negative abnormal returns.
+
+This paper examines whether publicly traded space-related firms experienced
+abnormal stock returns around the SpaceX IPO. The analysis combines an
+event-study approach with a proposed survey experiment. The event study provides
+market-based evidence of possible repricing, while the survey experiment offers
+a cleaner causal test of whether IPO news framing changes investor optimism.
+
+\section{Research Question}
+
+The main research question is:
+
+\begin{quote}
+Did publicly traded space-related companies experience abnormal returns around
+the SpaceX IPO?
+\end{quote}
+
+More specifically, this paper asks whether firms in different parts of the
+space economy reacted differently to the IPO. I compare pure-play space firms,
+satellite communications firms, and large defense/aerospace contractors.
+
+\section{Data}
+
+The event study uses daily stock price data from Yahoo Finance. The market
+benchmark is the SPDR S\&P 500 ETF Trust, denoted by the ticker symbol SPY.
+
+The main event date is:
+
+\[
+t = 0
+\]
+
+where \( t = 0 \) denotes the SpaceX IPO trading debut date.
+
+The sample includes publicly traded firms with exposure to launch services,
+satellite communications, space infrastructure, space tourism, and aerospace
+defense markets. The sample is divided into three broad categories:
+
+\begin{enumerate}
+    \item Pure-play space companies
+    \item Satellite communications companies
+    \item Defense/aerospace contractors
+\end{enumerate}
+
+The event windows are:
+
+\[
+[-10,+10], \quad [-5,+5], \quad [-1,+1], \quad [0,+1].
+\]
+
+\section{Methods}
+
+\subsection{Market-Adjusted Abnormal Returns}
+
+The first abnormal return measure uses a simple market-adjusted model:
+
+\[
+AR_{it} = R_{it} - R_{mt},
+\]
+
+where \( AR_{it} \) is the abnormal return for firm \( i \) on trading day
+\( t \), \( R_{it} \) is the return for firm \( i \), and \( R_{mt} \) is the
+market return on the same day.
+
+\subsection{Market Model}
+
+The second abnormal return measure uses a standard market model:
+
+\[
+R_{it} = \alpha_i + \beta_i R_{mt} + \varepsilon_{it}.
+\]
+
+Using the estimated coefficients \( \hat{\alpha}_i \) and \( \hat{\beta}_i \),
+the predicted return is:
+
+\[
+\widehat{R}_{it} = \hat{\alpha}_i + \hat{\beta}_i R_{mt}.
+\]
+
+The market-model abnormal return is then:
+
+\[
+AR_{it} = R_{it} - \widehat{R}_{it}.
+\]
+
+\subsection{Cumulative Abnormal Returns}
+
+For each firm and event window, I calculate cumulative abnormal return:
+
+\[
+CAR_i(\tau_1,\tau_2)
+=
+\sum_{t=\tau_1}^{\tau_2} AR_{it},
+\]
+
+where \( \tau_1 \) and \( \tau_2 \) define the beginning and end of the event
+window.
+
+For example, the cumulative abnormal return over the \([-1,+1]\) window is:
+
+\[
+CAR_i(-1,+1)
+=
+AR_{i,-1} + AR_{i,0} + AR_{i,+1}.
+\]
+
+\section{Results}
+
+The results section reports firm-level and category-level cumulative abnormal
+returns.
+
+The main tables are:
+
+\begin{itemize}
+    \item Table 1: CAR by firm and event window
+    \item Table 2: Average CAR by company category
+\end{itemize}
+
+The main figures are:
+
+\begin{itemize}
+    \item Figure 1: Average abnormal returns around the event date
+    \item Figure 2: CAR by company
+\end{itemize}
+
+A positive CAR indicates that a firm outperformed its expected return during
+the event window. A negative CAR indicates that a firm underperformed its
+expected return during the event window.
+
+\section{Survey Experiment}
+
+In addition to the event study, I propose a randomized survey experiment.
+Participants are randomly assigned to one of two information treatments:
+
+\begin{enumerate}
+    \item A positive IPO news treatment emphasizing investor demand, growth,
+    and validation of the commercial space economy.
+    \item A risk-focused IPO news treatment emphasizing valuation concerns,
+    competition, and uncertainty.
+\end{enumerate}
+
+After reading the assigned treatment text, participants are asked about their
+optimism toward several sectors:
+
+\begin{itemize}
+    \item Launch companies
+    \item Satellite internet
+    \item Space tourism
+    \item Defense/aerospace contractors
+    \item General technology IPOs
+\end{itemize}
+
+Because treatment assignment is randomized, differences in average optimism
+between the treatment groups can be interpreted as causal effects of IPO news
+framing.
+
+\section{Discussion}
+
+The event-study evidence is consistent with market repricing, but it is not
+definitive causal evidence because other market events may have occurred around
+the IPO date. For this reason, the event-study results should be interpreted as
+suggestive evidence rather than proof that the IPO caused the observed stock
+movements.
+
+The survey experiment provides cleaner causal evidence because participants are
+randomly assigned to different IPO news frames. If the positive IPO treatment
+increases optimism relative to the risk-focused treatment, this would suggest
+that IPO framing can causally affect beliefs about the broader space economy.
+
+\section{Conclusion}
+
+This paper studies whether the SpaceX IPO was associated with abnormal returns
+among publicly traded space-related firms. By estimating both market-adjusted
+and market-model abnormal returns, the project evaluates whether the IPO was
+linked to short-run repricing in the public space economy.
+
+The event-study results provide evidence on how financial markets reacted
+around the IPO date. The survey experiment provides a complementary test of
+whether IPO news framing affects investor optimism. Together, these approaches
+help evaluate whether the SpaceX IPO changed expectations about the commercial
+space sector.
+
+\end{document}
+```
