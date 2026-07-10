@@ -1,0 +1,353 @@
+\documentclass[12pt]{article}
+
+% ------------------------------------------------------------
+% Packages
+% ------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{array}
+\usepackage{multicol}
+
+\doublespacing
+
+% ------------------------------------------------------------
+% Title Information
+% ------------------------------------------------------------
+\title{Did the SpaceX IPO Reprice the Space Economy?\\ Event-Study Evidence on Public Space Stocks}
+\author{Timothy Anderson}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper studies whether the SpaceX IPO was associated with abnormal returns among publicly traded space-related companies. Using an event-study framework, I examine firms connected to launch services, satellite communications, space infrastructure, space tourism, and aerospace defense around the SpaceX IPO trading debut on June 12, 2026. I estimate abnormal returns using both a simple market-adjusted model and a market-model specification, then calculate cumulative abnormal returns over several event windows.
+
+The market-model results show a negative average reaction among public space-related firms. Across the full sample, average market-model cumulative abnormal returns were $-23.22\%$ over $[-10,+10]$, $-12.97\%$ over $[-5,+5]$, $-7.83\%$ over $[-1,+1]$, and $-14.60\%$ over $[0,+1]$. These estimates are statistically different from zero in the overall sample. The negative reaction was concentrated in pure-play space firms and satellite communications firms, while defense/aerospace contractors were much less affected. A difference-in-differences-style extension comparing space stocks to large technology control stocks also finds that space stocks underperformed after the IPO by about $6.65$ percentage points. Overall, the results are more consistent with a negative repricing or substitution channel than with a broad positive validation effect. Because the event study cannot rule out other contemporaneous market news, the results should be interpreted as suggestive rather than definitively causal.
+\end{abstract}
+
+\section{Introduction}
+The SpaceX IPO represents a potentially important financial event for the commercial space industry. SpaceX is closely associated with launch services, satellite internet, reusable rockets, government contracts, and broader commercial-space development. Because of this, its entrance into public markets may have affected how investors valued other publicly traded space-related companies. There are two competing possibilities.
+
+First, the IPO may have increased investor optimism about the entire space economy. Under this interpretation, SpaceX's successful public-market debut could validate the commercial space sector and increase demand for other public space stocks. If this channel dominates, then related firms might experience positive abnormal returns around the IPO date. Second, the IPO may have had a negative spillover effect on some existing public space companies. Investors may have viewed SpaceX as a stronger, more financially attractive substitute for smaller public space firms. If capital rotated away from less established space companies and toward SpaceX, then public space stocks could experience negative abnormal returns. This effect could be especially strong for pure-play space firms whose business models are most directly comparable to SpaceX.
+
+This project investigates these possibilities using an event-study framework. The main idea is to compare the actual returns of public space-related firms to the returns that would have been expected absent the event. The difference between the actual return and the expected return is called the abnormal return. By summing abnormal returns over event windows around the IPO, I calculate cumulative abnormal returns, or CARs.
+
+The event-study evidence is useful because it uses real financial-market data, but it is not fully causal. Other market-moving events can happen at the same time as the IPO. For that reason, this paper uses cautious language: the results can show whether market movements are consistent with a spillover interpretation, but they cannot by themselves prove that the SpaceX IPO caused those movements.
+
+\section{Research Question}
+The main research question is:
+\begin{quote}
+Did publicly traded space-related companies experience abnormal returns around the SpaceX IPO?
+\end{quote}
+A more specific version of the question is:
+\begin{quote}
+Did different types of space-related companies react differently to the SpaceX IPO?
+\end{quote}
+I divide the public firms into three categories: pure-play space companies, satellite communications companies, and defense/aerospace contractors. This classification is useful because each category has a different relationship to SpaceX. Pure-play space firms are more directly exposed to commercial space markets, while defense/aerospace contractors are larger and more diversified. Satellite communications companies are relevant because SpaceX is also strongly associated with satellite internet through Starlink.
+
+The empirical analysis therefore asks whether the IPO was associated with positive or negative abnormal returns in the overall sample and whether those abnormal returns differed across firm categories.
+
+\section{Data}
+The event study uses daily stock price data for publicly traded companies with exposure to the space economy. The data are collected from Yahoo Finance using R. The broad market benchmark is the SPDR S\&P 500 ETF Trust, denoted by the ticker symbol SPY. The main event date is the SpaceX IPO trading debut:
+\[
+ t = 0 \quad \text{on June 12, 2026}.
+\]
+Event time is measured in trading days, not calendar days. Therefore, $t=+1$ denotes the next trading day after the IPO, not necessarily the next calendar day. The sample includes firms connected to launch services, satellites, space infrastructure, space tourism, satellite communications, and aerospace defense.
+
+\begin{table}[H]
+\centering
+\caption{Stock Universe}
+\label{tab:stock_universe}
+\begin{tabular}{lll}
+\toprule
+Ticker & Company Type & Category \\
+\midrule
+RKLB & Launch services and spacecraft systems & Pure-play space \\
+ASTS & Satellite-to-cell broadband & Pure-play space \\
+LUNR & Lunar infrastructure and space services & Pure-play space \\
+PL & Earth observation satellites and geospatial data & Pure-play space \\
+SPCE & Space tourism & Pure-play space \\
+RDW & Space infrastructure and spacecraft components & Pure-play space \\
+IRDM & Satellite voice and data communications & Satellite communications \\
+GSAT & Satellite communications services & Satellite communications \\
+VSAT & Satellite broadband and communications & Satellite communications \\
+BA & Large aerospace and defense contractor & Defense/aerospace \\
+LMT & Large defense/aerospace contractor with space exposure & Defense/aerospace \\
+NOC & Large defense/aerospace contractor with space exposure & Defense/aerospace \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The event windows are:
+\[
+[-10,+10], \quad [-5,+5], \quad [-1,+1], \quad [0,+1].
+\]
+The shorter windows, especially $[-1,+1]$ and $[0,+1]$, are useful because they focus tightly on the IPO date. The longer windows are useful for detecting possible anticipation before the IPO and delayed market reactions after the IPO. However, longer event windows are also more exposed to confounding events. In the current processed data, the $[-1,+1]$ and $[0,+1]$ windows are complete, while the $[-10,+10]$ and $[-5,+5]$ windows are not complete for every expected trading day. This means the longer-window estimates should be interpreted as preliminary until the data are rerun with a complete post-event sample.
+
+\section{Methodology}
+\subsection{Simple Market-Adjusted Abnormal Returns}
+The first abnormal-return measure uses a simple market-adjusted model. For firm $i$ on trading day $t$, abnormal return is defined as:
+\[
+AR_{it}^{simple} = R_{it} - R_{mt},
+\]
+where $R_{it}$ is the return for firm $i$ and $R_{mt}$ is the market return on day $t$, measured using SPY. This model asks whether a stock outperformed or underperformed the market on a given day. The simple market-adjusted model is easy to interpret, but it assumes every stock has a one-for-one relationship with the market. In practice, some stocks are more volatile than SPY and may normally move more than the market. This motivates the second abnormal-return model.
+
+\subsection{Market-Model Abnormal Returns}
+The second abnormal-return measure uses a standard market model. For each firm, I estimate:
+\[
+R_{it} = \alpha_i + \beta_i R_{mt} + \varepsilon_{it},
+\]
+where $R_{it}$ is the return for firm $i$, $R_{mt}$ is the market return, $\alpha_i$ is the firm-specific intercept, $\beta_i$ is the firm's market sensitivity, and $\varepsilon_{it}$ is the residual return. The model is estimated over a pre-event estimation window:
+\[
+t \in [-250,-30].
+\]
+This estimation window uses approximately one trading year of data before the event, while excluding the month immediately before the IPO. Excluding the period closest to the event helps avoid estimating normal returns using days that may already reflect IPO-related information.
+
+Using the estimated coefficients, the predicted return is:
+\[
+\widehat{R}_{it} = \widehat{\alpha}_i + \widehat{\beta}_i R_{mt}.
+\]
+The market-model abnormal return is then:
+\[
+AR_{it}^{MM} = R_{it} - \widehat{R}_{it}.
+\]
+This measure asks whether a stock outperformed or underperformed its predicted return after accounting for its normal relationship with the market.
+
+\subsection{Cumulative Abnormal Returns}
+For each firm and event window, I calculate cumulative abnormal return:
+\[
+CAR_i(\tau_1,\tau_2) = \sum_{t=\tau_1}^{\tau_2} AR_{it},
+\]
+where $\tau_1$ and $\tau_2$ are the first and last trading days in the event window. For example, over the $[-1,+1]$ window:
+\[
+CAR_i(-1,+1) = AR_{i,-1} + AR_{i,0} + AR_{i,+1}.
+\]
+A positive CAR means that the firm outperformed its expected return during the event window. A negative CAR means that the firm underperformed its expected return during the event window.
+
+\subsection{Statistical Tests}
+To summarize whether the average CAR is different from zero, I use one-sample $t$-tests. For each event window, the null hypothesis is:
+\[
+H_0: \overline{CAR} = 0.
+\]
+The alternative hypothesis is:
+\[
+H_1: \overline{CAR} \neq 0.
+\]
+These tests are conducted for the full sample and separately by category. However, the sample size is small, so these tests should be interpreted carefully. The purpose of the tests is to summarize whether CARs are consistently positive or negative across firms, not to provide definitive proof of causality.
+
+\section{Results}
+\subsection{Firm-Level CAR Results}
+Table~\ref{tab:firm_car} reports firm-level cumulative abnormal returns for the main event windows. The table uses market-model CARs and reports values in percentage points.
+
+\begin{table}[H]
+\centering
+\caption{Firm-Level Market-Model CAR Results}
+\label{tab:firm_car}
+\begin{tabular}{lrrrr}
+\toprule
+Ticker & CAR $[-10,+10]$ & CAR $[-5,+5]$ & CAR $[-1,+1]$ & CAR $[0,+1]$ \\
+\midrule
+RKLB & $-31.97\%$ & $-9.57\%$ & $-8.37\%$ & $-11.99\%$ \\
+ASTS & $-39.53\%$ & $-18.24\%$ & $-10.41\%$ & $-16.75\%$ \\
+LUNR & $-55.77\%$ & $-24.68\%$ & $-15.34\%$ & $-24.75\%$ \\
+PL & $-56.21\%$ & $-35.65\%$ & $-10.39\%$ & $-17.21\%$ \\
+SPCE & $6.22\%$ & $-16.60\%$ & $-26.20\%$ & $-44.78\%$ \\
+RDW & $-44.03\%$ & $-29.00\%$ & $-11.06\%$ & $-20.56\%$ \\
+IRDM & $-11.77\%$ & $-12.91\%$ & $-4.08\%$ & $-11.62\%$ \\
+GSAT & $-9.65\%$ & $-4.25\%$ & $-8.00\%$ & $-4.97\%$ \\
+VSAT & $-32.47\%$ & $-11.82\%$ & $-6.13\%$ & $-18.28\%$ \\
+BA & $0.73\%$ & $5.87\%$ & $5.19\%$ & $0.94\%$ \\
+LMT & $-1.19\%$ & $1.89\%$ & $0.66\%$ & $-3.66\%$ \\
+NOC & $-3.05\%$ & $-0.65\%$ & $0.21\%$ & $-1.61\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The firm-level results show a clear split between smaller, more directly space-focused firms and diversified defense/aerospace firms. Over the $[-1,+1]$ window, all six pure-play space firms had negative market-model CARs. Virgin Galactic had the largest short-window decline, with a $[-1,+1]$ CAR of $-26.20\%$, followed by Intuitive Machines at $-15.34\%$, Redwire at $-11.06\%$, AST SpaceMobile at $-10.41\%$, Planet Labs at $-10.39\%$, and Rocket Lab at $-8.37\%$. Satellite communications firms also had negative $[-1,+1]$ CARs: Iridium was $-4.08\%$, Globalstar was $-8.00\%$, and Viasat was $-6.13\%$.
+
+In contrast, the diversified defense/aerospace firms had much smaller reactions. Boeing had a positive $[-1,+1]$ CAR of $5.19\%$, Lockheed Martin had a positive CAR of $0.66\%$, and Northrop Grumman had a positive CAR of $0.21\%$. This pattern suggests that the market reaction was concentrated in firms whose business models were more directly connected to commercial space rather than in large diversified contractors.
+
+The $[0,+1]$ results are especially important because they focus on the IPO day and the next trading day. Over this window, pure-play space firms again experienced large negative CARs. Virgin Galactic fell by $-44.78\%$, Intuitive Machines by $-24.75\%$, Redwire by $-20.56\%$, Planet Labs by $-17.21\%$, AST SpaceMobile by $-16.75\%$, and Rocket Lab by $-11.99\%$. These results are consistent with a negative repricing interpretation: rather than validating the full public space-stock universe, the SpaceX IPO appears to have coincided with pressure on smaller public space firms.
+
+\subsection{Category-Level CAR Results}
+Firm-level results are useful, but the main research question concerns broader segments of the space economy. Table~\ref{tab:category_car} reports average market-model CAR by firm category.
+
+\begin{table}[H]
+\centering
+\caption{Average Market-Model CAR by Company Category}
+\label{tab:category_car}
+\begin{tabular}{lrrrr}
+\toprule
+Category & CAR $[-10,+10]$ & CAR $[-5,+5]$ & CAR $[-1,+1]$ & CAR $[0,+1]$ \\
+\midrule
+Pure-play space & $-36.88\%$ & $-22.29\%$ & $-13.63\%$ & $-22.67\%$ \\
+Satellite communications & $-17.96\%$ & $-9.66\%$ & $-6.07\%$ & $-11.62\%$ \\
+Defense/aerospace & $-1.17\%$ & $2.37\%$ & $2.02\%$ & $-1.44\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The category-level results provide the clearest evidence for heterogeneous spillovers. Pure-play space firms had the most negative average CARs across every event window. The average pure-play space CAR was $-13.63\%$ over $[-1,+1]$ and $-22.67\%$ over $[0,+1]$. Satellite communications firms also declined, but less severely, with average CARs of $-6.07\%$ over $[-1,+1]$ and $-11.62\%$ over $[0,+1]$. Defense/aerospace firms were near zero: $2.02\%$ over $[-1,+1]$ and $-1.44\%$ over $[0,+1]$.
+
+This pattern is more consistent with a substitution or competitive repricing story than with a broad validation story. If the IPO had simply increased investor optimism toward the entire space economy, then pure-play space firms and satellite communications firms would likely have shown positive abnormal returns. Instead, the strongest negative reaction occurred among the firms most directly exposed to the commercial space theme. A cautious interpretation is that investors may have viewed SpaceX as a superior public-market vehicle for commercial space exposure, reducing the relative attractiveness of smaller public space firms.
+
+\subsection{Visual Evidence}
+Figure~\ref{fig:avg_ar} plots average abnormal returns by event day and firm category. The dashed vertical line marks the IPO trading day.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{output/figures/average_abnormal_returns_by_event_day.png}
+\caption{Average Abnormal Returns Around the SpaceX IPO}
+\label{fig:avg_ar}
+\end{figure}
+
+This figure is useful because it shows whether abnormal returns are concentrated on the IPO date or whether they begin before $t=0$. If abnormal returns begin before $t=0$, that may indicate anticipation effects or information leakage. If abnormal returns occur mainly at $t=0$ or $t=+1$, that is more consistent with a market reaction to the IPO itself.
+
+Figure~\ref{fig:car} reports firm-level CARs over the $[-1,+1]$ window.
+
+\begin{figure}[H]
+\centering
+\begin{multicols}{2}
+\includegraphics[width=0.8\linewidth]{output/figures/car_by_company_minus1_plus1.png}
+
+\columnbreak
+
+\includegraphics[width=\linewidth]{output/figures/average_car_by_category.png}
+\end{multicols}
+\caption{Firm-Level CAR Around the SpaceX IPO (left) and Average CAR by Company Category (right)}
+\label{fig:car}
+\end{figure}
+
+This figure shows which firms had the largest positive or negative abnormal returns. Large negative values indicate firms that underperformed their expected returns during the event window, while large positive values indicate firms that outperformed.
+
+Figure~\ref{fig:car} reports average CAR by firm category.
+
+This figure provides the clearest visual test of whether pure-play space firms, satellite communications firms, and defense/aerospace firms reacted differently around the IPO. The figure should show a large negative average CAR for pure-play space firms, a smaller but still negative average CAR for satellite communications firms, and a near-zero reaction for defense/aerospace firms.
+
+\subsection{Statistical Significance}
+Table~\ref{tab:t_tests} reports $t$-tests for whether the average market-model CAR differs from zero in the full sample.
+
+\begin{table}[H]
+\centering
+\caption{Statistical Tests for Average Market-Model CAR}
+\label{tab:t_tests}
+\begin{tabular}{lrrrr}
+\toprule
+Event Window & Mean CAR & $t$-statistic & $p$-value & $n$ \\
+\midrule
+$[-10,+10]$ & $-23.22\%$ & $-3.55$ & $0.0046$ & 12 \\
+$[-5,+5]$ & $-12.97\%$ & $-3.55$ & $0.0046$ & 12 \\
+$[-1,+1]$ & $-7.83\%$ & $-3.30$ & $0.0070$ & 12 \\
+$[0,+1]$ & $-14.60\%$ & $-4.05$ & $0.0019$ & 12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The overall tests show that the average market-model CAR is negative and statistically distinguishable from zero in each event window. The $[-1,+1]$ window has a mean CAR of $-7.83\%$ with a $p$-value of $0.0070$. The $[0,+1]$ window has a mean CAR of $-14.60\%$ with a $p$-value of $0.0019$. These results provide descriptive evidence that negative abnormal returns were not limited to a single outlier firm.
+
+Category-level tests strengthen the interpretation that the effect was concentrated in more directly space-exposed firms. Pure-play space firms had statistically significant negative average CARs in every window: $-13.63\%$ over $[-1,+1]$ with $p=0.0038$, and $-22.67\%$ over $[0,+1]$ with $p=0.0050$. Satellite communications firms were also negative, although the sample contains only three firms, so inference is less reliable. Defense/aerospace firms were not statistically distinguishable from zero in any window. This suggests that diversified contractors were not repriced in the same way as smaller public space firms.
+
+\section{Difference-in-Differences-Style Extension}
+As an extension, I compare space-related stocks to a control group of large technology stocks. The purpose is to ask whether space stocks moved differently from non-space technology stocks after the IPO. The basic specification is:
+\[
+AR_{it} = \gamma_0 + \gamma_1 Treated_i + \gamma_2 Post_t + \gamma_3(Treated_i \times Post_t) + u_{it}.
+\]
+Here, $Treated_i$ equals one for space-related stocks and zero for control technology stocks. $Post_t$ equals one for trading days on or after the IPO and zero for trading days before the IPO. The coefficient of interest is $\gamma_3$, the coefficient on the interaction term. The interaction term measures whether space-related stocks had different abnormal returns after the IPO relative to the control stocks. If $\gamma_3 < 0$, then space stocks underperformed the control group after the IPO. If $\gamma_3 > 0$, then space stocks outperformed the control group after the IPO.
+
+A stronger version of the regression includes firm and date fixed effects:
+\[
+AR_{it} = \gamma_3(Treated_i \times Post_t) + \mu_i + \lambda_t + u_{it},
+\]
+where $\mu_i$ are firm fixed effects and $\lambda_t$ are date fixed effects. Firm fixed effects control for persistent differences across stocks, while date fixed effects control for market-wide shocks affecting all stocks on the same day. Table~\ref{tab:did} reports the difference-in-differences-style results.
+
+\begin{table}[H]
+\centering
+\caption{Difference-in-Differences-Style Results}
+\label{tab:did}
+\begin{tabular}{lrrr}
+\toprule
+Specification & Treated $\times$ Post & Standard Error & $p$-value \\
+\midrule
+Basic model & $-0.0665$ & $0.0241$ & $0.0063$ \\
+Firm and date fixed effects & $-0.0665$ & $0.0212$ & $0.0055$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The basic and fixed-effects estimates are nearly identical. The coefficient of $-0.0665$ means that space-related stocks underperformed the large-technology control group by about $6.65$ percentage points after the IPO, relative to the pre-event period. The fixed-effects estimate has a $p$-value of $0.0055$, indicating that the negative treated-by-post estimate is statistically distinguishable from zero in this specification.
+
+This design should still be interpreted cautiously. It is a difference-in-differences-style comparison, not definitive causal proof. A true difference-in-differences design requires the parallel-trends assumption: in the absence of the IPO, the treated and control groups would have followed similar trends. That assumption may not hold here because space-related firms are generally smaller, more volatile, and exposed to different industry news than large technology firms.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{output/figures/did_space_vs_control_abnormal_returns.png}
+\caption{Space Stocks vs. Control Technology Stocks Around the SpaceX IPO}
+\label{fig:did}
+\end{figure}
+
+\section{Survey Experiment}
+The event study uses real market data, but its causal interpretation is limited. To add a cleaner causal component, I propose a randomized survey experiment. Participants would be randomly assigned to one of two information treatments:
+\begin{enumerate}
+\item A positive IPO news treatment emphasizing investor demand, growth, and validation of the commercial space economy.
+\item A risk-focused IPO news treatment emphasizing valuation concerns, competitive pressure, and uncertainty.
+\end{enumerate}
+After reading the assigned information, participants would be asked how optimistic they are about several sectors:
+\begin{itemize}
+\item Launch companies
+\item Satellite internet
+\item Space tourism
+\item Defense/aerospace contractors
+\item General technology IPOs
+\end{itemize}
+A simple outcome question could be:
+\begin{quote}
+After reading the paragraph, how optimistic are you about launch companies?
+\end{quote}
+Responses could be measured on a five-point scale:
+\[
+1 = \text{Much less optimistic}, \quad 5 = \text{Much more optimistic}.
+\]
+The causal effect of positive IPO framing can be estimated by comparing average optimism between the two randomly assigned groups:
+\[
+Y_i = \delta_0 + \delta_1 PositiveTreatment_i + e_i.
+\]
+Here, $Y_i$ is the respondent's optimism score and $PositiveTreatment_i$ equals one if the respondent received the positive IPO news treatment. The coefficient $\delta_1$ measures the average effect of positive IPO framing relative to risk-focused IPO framing.
+
+Unlike the event study, the survey experiment would have a cleaner causal interpretation because the treatment would be randomly assigned. The current R outputs do not include survey data, so this section should be treated as a proposed extension rather than as completed empirical evidence.
+
+\section{Discussion}
+The results of this project point toward a negative repricing interpretation. If the SpaceX IPO had generated a broad validation effect for the space economy, the expected pattern would be positive abnormal returns among firms with direct exposure to commercial space. Instead, the market-model event study shows large negative CARs among pure-play space firms and smaller but still negative CARs among satellite communications firms. Diversified defense/aerospace contractors had much smaller reactions and were not statistically different from zero in category-level tests.
+
+The strongest evidence comes from the short event windows. Over $[-1,+1]$, the average pure-play space CAR was $-13.63\%$, compared with $-6.07\%$ for satellite communications and $2.02\%$ for defense/aerospace. Over $[0,+1]$, the average pure-play space CAR was $-22.67\%$, compared with $-11.62\%$ for satellite communications and $-1.44\%$ for defense/aerospace. This category pattern is economically meaningful because it lines up with the idea that SpaceX is a closer substitute for smaller commercial space firms than for diversified defense contractors.
+
+The difference-in-differences-style extension provides additional support for this interpretation. Space stocks underperformed large technology control stocks by approximately $6.65$ percentage points after the IPO. This result suggests that the negative movement in the space-stock sample was not merely a reflection of broad technology-market weakness. However, because the control group is imperfect and the parallel-trends assumption is uncertain, this result should be viewed as supporting evidence rather than conclusive causal evidence.
+
+\section{Limitations}
+This project has several limitations. First, the event-study evidence is not fully causal. Other market-moving events may occur around the SpaceX IPO date. As a result, abnormal returns around the IPO cannot be attributed exclusively to the IPO.
+
+Second, the sample size is small. There are not many publicly traded firms with direct exposure to the commercial space economy. This limits statistical power, especially in category-level tests. The satellite communications and defense/aerospace categories each contain only three firms.
+
+Third, the classification of firms is imperfect. Some companies, such as large defense/aerospace contractors, have space exposure but are highly diversified. Their stock prices may be driven more by defense budgets, aircraft demand, or macroeconomic conditions than by commercial space sentiment.
+
+Fourth, longer event windows introduce more potential confounding events. The $[-10,+10]$ window may capture anticipation and delayed responses, but it may also capture unrelated news. In the current processed data, the longer windows are also marked as incomplete, so the long-window estimates should be treated as preliminary until the data are rerun with a full set of trading days.
+
+Fifth, the difference-in-differences-style extension uses an imperfect control group. Large technology firms differ from space-related firms in size, liquidity, volatility, business model, and investor base. Therefore, the parallel-trends assumption is uncertain.
+
+Finally, the survey experiment is proposed but not implemented in the current analysis. Survey responses would be useful for identifying whether IPO framing changes investor optimism, but they would measure stated beliefs rather than actual trading behavior.
+
+\section{Conclusion}
+This paper examines whether the SpaceX IPO was associated with abnormal returns among publicly traded space-related companies. Using an event-study framework, I calculate abnormal returns using both a simple market-adjusted model and a market-model specification. I then calculate cumulative abnormal returns over several event windows and compare results across pure-play space firms, satellite communications firms, and defense/aerospace contractors.
+
+The empirical results show that public space-related firms experienced negative abnormal returns around the SpaceX IPO, with the strongest declines concentrated among pure-play space firms. In the full sample, average market-model CARs were negative and statistically significant across all event windows. At the category level, pure-play space firms had average CARs of $-13.63\%$ over $[-1,+1]$ and $-22.67\%$ over $[0,+1]$, while defense/aerospace firms were near zero. The difference-in-differences-style extension also finds that space stocks underperformed large technology control stocks after the IPO by about $6.65$ percentage points.
+
+Overall, the results are more consistent with a competition or substitution effect than with a broad validation effect. Rather than lifting all space-related firms, the SpaceX IPO appears to have coincided with negative repricing among smaller public space companies. The results should still be interpreted cautiously because the event-study design is suggestive rather than fully causal, and because the longer event windows are incomplete in the current processed data. A natural next step would be to rerun the analysis with a complete post-event sample, add robustness checks using alternative market benchmarks and control groups, and implement the proposed survey experiment to test whether IPO framing affects investor beliefs about the commercial space economy.
+
+\end{document}
